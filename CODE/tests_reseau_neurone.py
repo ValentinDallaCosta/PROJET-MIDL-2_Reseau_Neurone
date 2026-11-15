@@ -14,7 +14,7 @@ alpha = 0.3
 #                  - le nombre de neurones par couche
 
 # Les tests 1 à 4 gardent la même architecture et font varier le nombre
-# d'itérations. Les tests 4 à 6 gardent le même nombre d'itérations et
+# d'itérations. Les tests 5 à 6 gardent le même nombre d'itérations et
 # comparent la largeur puis la profondeur du réseau.
 
 # Test 1 :
@@ -57,4 +57,4 @@ print("--------------------- TEST 6 ---------------------")
 tailles_couches = [input_size, 16, 16, output_size]
 nb_image_train = 9000
 print(f"Couches = {tailles_couches} ------ alpha = {alpha} ------ {nb_image_train} itérations")
-main_reseau(tailles_couches, alpha, nb_image_train)
+main_reseau(tailles_couches, alpha, nb_image_train, True)  # Le True indique qu'on veut afficher la coherence du gradient
