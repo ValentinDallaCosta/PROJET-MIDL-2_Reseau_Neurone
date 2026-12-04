@@ -190,7 +190,7 @@ def verifier_coherence_gradients(X_sample, etiquette, liste_W, liste_B, epsilon=
     """
     nb_couches = len(liste_W) + 1
 
-    # 1. Passe avant et calcul du gradient analytique (ton code)
+    # 1. Passe avant et calcul du gradient analytique
     liste_Z = [None]
     couches = [X_sample]
     for i in range(1, nb_couches):
