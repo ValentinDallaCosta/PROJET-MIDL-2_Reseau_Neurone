@@ -6,9 +6,8 @@ import numpy as np
 import os
 
 def charger_banque_apprentissage():
-    url_image_apprentissage = "https://storage.googleapis.com/cvdf-datasets/mnist/t10k-images-idx3-ubyte.gz"
-    url_etiquettes_apprentissage = "https://storage.googleapis.com/cvdf-datasets/mnist/t10k-labels-idx1-ubyte.gz"
-
+    url_image_apprentissage = ("https://storage.googleapis.com/cvdf-datasets/mnist/train-images-idx3-ubyte.gz")
+    url_etiquettes_apprentissage = ("https://storage.googleapis.com/cvdf-datasets/mnist/train-labels-idx1-ubyte.gz")
     dossier_destination = "BANQUE_IMAGES"
     os.makedirs(dossier_destination, exist_ok=True)
 
@@ -57,11 +56,13 @@ def afficher_image_banque(index):
 
 def charger_donnees():
     """
-    Décompresse et charge l'intégralité des 10 000 images et étiquettes en RAM.
+    Décompresse et charge l'intégralité des NB images et étiquettes en RAM.
     Retourne :
-      - X : matrice (10000, 784) de pixels normalisés entre 0.0 et 1.0
-      - Y : vecteur (10000,) des vrais chiffres
+      - X : matrice (NB, 784) de pixels normalisés entre 0.0 et 1.0
+      - Y : vecteur (NB,) des vrais chiffres
     """
+    charger_banque_apprentissage()
+
     dossier = "BANQUE_IMAGES"
     fichier_images = os.path.join(dossier, "images_apprentissage.gz")
     fichier_etiquettes = os.path.join(dossier, "etiquettes_apprentissage.gz")

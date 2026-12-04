@@ -63,6 +63,13 @@ def one_hot(y):
     vecteur_etiquette[y] = 1
     return vecteur_etiquette
 
+def one_hot_vecteur(Y):
+    """
+    Transforme un vecteur d'entiers en matrice one-hot.
+    Y : vecteur d'entiers représentant les étiquettes (0 à 9)
+    Retourne une matrice de taille (nombre d'exemples x 10) avec des 1 à la position de l'étiquette et des 0 ailleurs.
+    """
+    return np.array([one_hot(y) for y in Y])
 
 #####################################################
 ### Fonctions de création des paramètres initiaux ###
@@ -312,13 +319,12 @@ def prediction_values(prediction_vector):
 ### Fonctions main ###
 ######################
 def main_reseau(taille_couches, alpha, nb_image_train, test_gradients=False):
-    charger_banque_apprentissage()
     X_data, Y_data = charger_donnees()
 
-    X_train = X_data[:9000]
-    Y_train = Y_data[:9000]
-    X_test = X_data[9000:10000]
-    Y_test = Y_data[9000:10000]
+    X_train = X_data[:len(Y_data)*0.8]  # 80% des données pour l'entraînement
+    Y_train = Y_data[:len(Y_data)*0.8]
+    X_test = X_data[len(Y_data)*0.8:]
+    Y_test = Y_data[len(Y_data)*0.8:]
 
     W = initialiser_poids(taille_couches)  # Initialisation de Xavier des poids
     B = initialiser_biais(taille_couches)  # Initialisation des biais à zéro
