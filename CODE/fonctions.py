@@ -316,7 +316,7 @@ def prediction_values(prediction_vector):
 
 
 ######################
-### Fonctions main ###
+### Fonctions main ### 
 ######################
 def main_reseau(taille_couches, alpha, nb_image_train, test_gradients=False):
     X_data, Y_data = charger_donnees()

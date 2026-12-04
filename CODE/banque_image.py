@@ -2,7 +2,7 @@
 import urllib.request
 import gzip
 import matplotlib.pyplot as plt
-import numpy as np
+import numpy as np 
 import os
 
 def charger_banque_apprentissage():

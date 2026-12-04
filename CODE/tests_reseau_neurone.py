@@ -51,7 +51,7 @@ tailles_couches = [input_size, 64, output_size]
 nb_image_train = 9000
 print(f"Couches = {tailles_couches} ------ alpha = {alpha} ------ {nb_image_train} itérations")
 main_reseau(tailles_couches, alpha, nb_image_train)
-
+ 
 # Test 6 :
 print("--------------------- TEST 6 ---------------------")
 tailles_couches = [input_size, 16, 16, output_size]

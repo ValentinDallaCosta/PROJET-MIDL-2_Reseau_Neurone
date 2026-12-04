@@ -110,7 +110,7 @@ for epoque in range(epoques):
                             y_pred=one_hot(test_pred))
 
         print(f"Epoch: {epoque} | Loss: {loss:.5f}, Acc: {acc:.2f}% | Test Loss: {loss_test:.5f}, Test Acc: {test_acc:.2f}%") 
-
+ 
     if epoque == epoques-1:
         print("Matrice de confusion :")
         confusion_matrix(y_true=y_test, y_pred=test_pred)
